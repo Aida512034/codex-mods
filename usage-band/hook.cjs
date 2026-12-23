@@ -106,9 +106,7 @@ if(process.argv[2]==='show'){
   const key=e.turn_id||null
   save(file,{...state,summary,level,turn:key})
   if(key && state.turn===key) return
-  if(!available) {
-    if(!state.summary) return {systemMessage:'usage-band 尚無用量資料。請用 /status 查看額度，/model 選擇模型。'}
-    return
-  }
-  if(process.env.JUDY_BAND_MODE!=='alerts' || level>(state.level||0)) return {systemMessage:band}
+  if(!available) return
+  if(process.env.JUDY_BAND_MODE==='always') return {systemMessage:band}
+  if(level>(state.level||0)) return {systemMessage:level===2?'上下文估計達 85%，建議 /compact 或 $handoff':'上下文估計達 70%，可使用 $handoff'}
 })

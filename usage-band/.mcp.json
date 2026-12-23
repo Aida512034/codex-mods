@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "judy-usage": {
+      "command": "node",
+      "args": ["./statusline.cjs"],
+      "cwd": "."
+    }
+  }
+}
