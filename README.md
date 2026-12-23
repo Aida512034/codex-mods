@@ -6,10 +6,10 @@
 
 需要支援 `codex plugin add` 和 `/hooks` 的 Codex CLI、Git，以及 CLI 執行環境中可找到的 Node.js。在 WSL 請使用 Linux 版工具。若曾安裝舊市集，先執行下方「舊版移轉」。
 
-建議使用 Codex CLI 0.179.0。私有庫需要 Git 讀取權限，下例採用 SSH。使用 HTTPS 憑證時，第一行可改成 `codex plugin marketplace add Aida512034/codex-mods`。
+建議使用 Codex CLI 0.179.0。下列指令透過 HTTPS 下載公開市集，不需要 GitHub 帳號或 SSH 金鑰。
 
 ```sh
-codex plugin marketplace add git@github.com:Aida512034/codex-mods.git
+codex plugin marketplace add Aida512034/codex-mods
 codex plugin add usage-band@judy-mods
 codex plugin add edit-guard@judy-mods
 ```

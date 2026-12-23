@@ -47,7 +47,7 @@ try {
   const base=path.join(root,'usage-band',process.env.TEST_PLUGINS?'1.2.0':'')
   const mcp=require(path.join(base,'.mcp.json')).mcpServers['judy-usage']
   const snapshot={thread:{model:{display_name:'GPT-6.3-Astra',reasoning_level:'low'},
-    workspace:{cwd:'/mnt/c/Users/Aida/Desktop/project/internal-portal'},agent:{state:'ready'},
+    workspace:{cwd:'/mnt/c/Projects/demo-app'},agent:{state:'ready'},
     usage:{context:{context_window_size:258000,used_percentage:68}}},
     account:{rate_limits:[{limit_id:'codex',primary_limit:{window_minutes:300,used_percent:70},
       secondary_limit:{window_minutes:10080,used_percent:87}}]}}
@@ -73,10 +73,10 @@ try {
   }
   const tree=i=>JSON.parse(output[i].result.contents[0].text)
   const plain=t=>typeof t==='string'?t:t.children.map(plain).join('')
-  assert.match(plain(tree(3)),/GPT-6.3-Astra low.*用68% 餘32%.*用70% 餘30%.*用87% 餘13%.*internal-portal/)
+  assert.match(plain(tree(3)),/GPT-6.3-Astra low.*用68% 餘32%.*用70% 餘30%.*用87% 餘13%.*demo-app/)
   assert.ok(!plain(tree(3)).includes('/mnt/'))
   assert.match(plain(tree(4)),/CTX.*餘32%.*餘30%.*餘13%/)
-  assert.ok(!plain(tree(4)).includes('internal-portal'))
+  assert.ok(!plain(tree(4)).includes('demo-app'))
   assert.match(plain(tree(5)),/—/)
   assert.equal(output[6].error.code,-32602)
   assert.ok(!plain(tree(7)).includes('Astra'))
