@@ -1,0 +1,32 @@
+{
+  "name": "judy-mods",
+  "interface": {
+    "displayName": "Judy Mods for Codex"
+  },
+  "plugins": [
+    {
+      "name": "usage-band",
+      "source": {
+        "source": "local",
+        "path": "./usage-band"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "edit-guard",
+      "source": {
+        "source": "local",
+        "path": "./edit-guard"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

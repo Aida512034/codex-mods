@@ -1,0 +1,7 @@
+{
+  "name": "edit-guard",
+  "version": "1.1.0",
+  "description": "跨工作階段檢查 30 分鐘內的檔案修改衝突",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json"
+}
